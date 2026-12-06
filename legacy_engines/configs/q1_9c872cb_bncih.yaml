@@ -1,0 +1,63 @@
+name: repro_q1_9c872cb_bncih
+output_dir: @WORK@/out/q1_9c872cb_bncih
+seeds:
+- 42
+skip_errors: true
+verbose: 1
+parallel:
+  gpu_ids: []
+  cpu_workers: 1
+eval:
+  method: intra_subject_kfold
+  n_splits: 5
+  validation_ratio: 0.2
+  random_state: 42
+datasets:
+- name: BNCIHorizon2014002
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  tmin: 0.5
+  tmax: 3.5
+models:
+- arch:
+    EEGNetModel: {}
+  name: EEGNet
+  trainer:
+    checkpoint_dir: @WORK@/checkpoints/q1_9c872cb_bncih
+    checkpoint_every_n_epochs: 20
+    early_stopping_patience: 30
+    label_smoothing: 0.1
+    lr: 0.001
+    n_epochs: 150
+- arch:
+    ShallowConvNet: {}
+  name: ShallowConvNet
+  trainer:
+    checkpoint_dir: @WORK@/checkpoints/q1_9c872cb_bncih
+    checkpoint_every_n_epochs: 20
+    early_stopping_patience: 60
+    label_smoothing: 0.0
+    lr: 0.001
+    n_epochs: 150
+- arch:
+    SincNetModel: {}
+  name: SincNet
+  trainer:
+    checkpoint_dir: @WORK@/checkpoints/q1_9c872cb_bncih
+    checkpoint_every_n_epochs: 20
+    early_stopping_patience: 30
+    lr: 0.0005
+    n_epochs: 300

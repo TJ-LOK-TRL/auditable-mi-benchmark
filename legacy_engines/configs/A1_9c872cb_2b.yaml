@@ -1,0 +1,65 @@
+name: repro_A1_9c872cb_2b
+output_dir: @WORK@/out/A1_9c872cb_2b
+seeds:
+- 42
+skip_errors: true
+verbose: 1
+parallel:
+  gpu_ids: []
+  cpu_workers: 1
+eval:
+  method: intra_subject_kfold
+  n_splits: 5
+  validation_ratio: 0.2
+  random_state: 42
+datasets:
+- name: BNCICompIII3a
+  class: BNCI2014004
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  sessions:
+  - 0train
+  - 1train
+  - 2train
+  - 3test
+  - 4test
+  tmin: 0.5
+  tmax: 3.5
+models:
+- arch:
+    EEGNetModel: {}
+  name: EEGNet
+  trainer:
+    checkpoint_dir: @WORK@/checkpoints/A1_9c872cb_2b
+    checkpoint_every_n_epochs: 20
+    early_stopping_patience: 30
+    label_smoothing: 0.1
+    lr: 0.001
+    n_epochs: 150
+- arch:
+    EEGEncoderModel:
+      eegn_D: 2
+      eegn_F1: 16
+      eegn_kern_size: 64
+      n_windows: 5
+      tcn_depth: 2
+      tcn_filters: 32
+  name: EEGEncoder
+  trainer:
+    checkpoint_dir: @WORK@/checkpoints/A1_9c872cb_2b
+    checkpoint_every_n_epochs: 20
+    early_stopping_patience: 50
+    l2_scale: 2.0
+    label_smoothing: 0.2
+    log_every_n_epochs: 10
+    loss_scale: 2.0
+    lr: 0.001
+    n_epochs: 200

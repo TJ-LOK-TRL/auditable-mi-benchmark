@@ -1,0 +1,107 @@
+name: repro_C1_742f6ab_s42_small4
+output_dir: @WORK@/out/C1_742f6ab_s42_small4
+seeds:
+- 42
+skip_errors: true
+verbose: 1
+parallel:
+  gpu_ids: []
+  cpu_workers: 1
+eval:
+  method: intra_subject_kfold
+  n_splits: 5
+  validation_ratio: 0.2
+  random_state: 42
+datasets:
+- name: BNCICompIII3a
+  class: BNCI2014004
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  sessions:
+  - 0train
+  - 1train
+  - 2train
+  - 3test
+  - 4test
+  tmin: 0.5
+  tmax: 3.5
+- name: BNCI2015001
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  tmin: 0.5
+  tmax: 3.5
+  resample: 250
+- name: BNCIHorizon2014002
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  tmin: 0.5
+  tmax: 3.5
+- name: BCICompIV2a
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  sessions:
+  - 0train
+  - 1test
+  tmin: -0.5
+  tmax: 3.996
+  channel_types:
+  - eeg
+  - eog
+  split_pipeline:
+  - RegressionRemover:
+      artifact_channel_indices:
+      - 22
+      - 23
+      - 24
+      artifact_type: eog
+models:
+- arch:
+    EEGTCNetModel: {}
+  name: EEGTCNet
+  trainer:
+    checkpoint_dir: @WORK@/checkpoints/C1_742f6ab_s42_small4
+    checkpoint_every_n_epochs: 20
+    early_stopping_patience: 30
+    label_smoothing: 0.1
+    lr: 0.001
+    n_epochs: 150

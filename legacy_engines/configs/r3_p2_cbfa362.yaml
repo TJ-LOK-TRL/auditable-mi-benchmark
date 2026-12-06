@@ -1,0 +1,45 @@
+name: repro_r3_p2_cbfa362
+output_dir: @WORK@/out/r3_p2_cbfa362
+seeds:
+- 43
+skip_errors: true
+verbose: 1
+parallel:
+  gpu_ids: []
+  cpu_workers: 1
+eval:
+  method: intra_subject_kfold
+  n_splits: 5
+  validation_ratio: 0.2
+  random_state: 42
+datasets:
+- name: Schirrmeister2017
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  tmin: 0.0
+  tmax: 4.0
+  resample: 250
+models:
+- arch:
+    EEGTCNetModel: {}
+  name: EEGTCNet
+  trainer:
+    checkpoint_dir: @WORK@/checkpoints/r3
+    checkpoint_every_n_epochs: 20
+    early_stopping_patience: 30
+    label_smoothing: 0.1
+    lr: 0.001
+    n_epochs: 150

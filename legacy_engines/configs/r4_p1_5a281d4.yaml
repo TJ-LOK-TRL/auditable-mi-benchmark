@@ -1,0 +1,85 @@
+name: repro_r4_p1_5a281d4
+output_dir: @WORK@/out/r4_p1_5a281d4
+seeds:
+- 43
+skip_errors: true
+verbose: 1
+parallel:
+  gpu_ids: []
+  cpu_workers: 1
+eval:
+  method: intra_subject_kfold
+  n_splits: 5
+  validation_ratio: 0.2
+  random_state: 42
+datasets:
+- name: Dreyer2023
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  tmin: 0.0
+  tmax: 5.0
+  resample: 250
+models:
+- arch:
+    CNNLSTMModel: {}
+  name: CNNLSTM
+  trainer:
+    checkpoint_dir: @WORK@/checkpoints/r4
+    checkpoint_every_n_epochs: 20
+    early_stopping_patience: 30
+    lr: 0.0005
+    n_epochs: 150

@@ -1,0 +1,34 @@
+name: repro_r5_p1_4f46ba1
+output_dir: @WORK@/out/r5_p1_4f46ba1
+seeds:
+- 50
+skip_errors: true
+verbose: 1
+parallel:
+  gpu_ids: []
+  cpu_workers: 1
+eval:
+  method: intra_subject_kfold
+  n_splits: 5
+  validation_ratio: 0.2
+  random_state: 42
+datasets:
+- name: BNCIHorizon2014002
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  tmin: 0.5
+  tmax: 3.5
+models:
+- arch:
+    EEGTCNetModel: {}
+  name: EEGTCNet
+  trainer:
+    checkpoint_dir: @WORK@/checkpoints/r5
+    checkpoint_every_n_epochs: 20
+    early_stopping_patience: 30
+    label_smoothing: 0.1
+    lr: 0.001
+    n_epochs: 150

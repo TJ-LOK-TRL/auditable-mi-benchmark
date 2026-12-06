@@ -1,0 +1,71 @@
+name: repro_A3_9c872cb_2a
+output_dir: @WORK@/out/A3_9c872cb_2a
+seeds:
+- 42
+skip_errors: true
+verbose: 1
+parallel:
+  gpu_ids: []
+  cpu_workers: 1
+eval:
+  method: intra_subject_kfold
+  n_splits: 5
+  validation_ratio: 0.2
+  random_state: 42
+datasets:
+- name: BCICompIV2a
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  sessions:
+  - 0train
+  - 1test
+  tmin: -0.5
+  tmax: 3.996
+  channel_types:
+  - eeg
+  - eog
+  split_pipeline:
+  - RegressionRemover:
+      artifact_channel_indices:
+      - 22
+      - 23
+      - 24
+      artifact_type: eog
+models:
+- arch:
+    EEGNetModel: {}
+  name: EEGNet
+  trainer:
+    checkpoint_dir: @WORK@/checkpoints/A3_9c872cb_2a
+    checkpoint_every_n_epochs: 20
+    early_stopping_patience: 30
+    label_smoothing: 0.1
+    lr: 0.001
+    n_epochs: 150
+- arch:
+    ShallowConvNet: {}
+  name: ShallowConvNet
+  trainer:
+    checkpoint_dir: @WORK@/checkpoints/A3_9c872cb_2a
+    checkpoint_every_n_epochs: 20
+    early_stopping_patience: 60
+    label_smoothing: 0.0
+    lr: 0.001
+    n_epochs: 150
+- arch:
+    SincNetModel: {}
+  name: SincNet
+  trainer:
+    checkpoint_dir: @WORK@/checkpoints/A3_9c872cb_2a
+    checkpoint_every_n_epochs: 20
+    early_stopping_patience: 30
+    lr: 0.0005
+    n_epochs: 300

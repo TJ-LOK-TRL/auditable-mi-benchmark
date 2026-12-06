@@ -28,6 +28,7 @@ The full run takes about 10 minutes.
 | `data/datasets.json` | Per-dataset information (subjects, classes, channels, sampling rate, no-skill accuracy) |
 | `data/grid_edge.csv` | Grid-edge check (SVM `C` extended to 1000), from separate runs |
 | `analysis/` | The analysis scripts, run in order by `run_all.py` |
+| `legacy_engines/` | Earlier engine versions and configurations that reproduce 41 deep entries (see its README) |
 
 ## Data format
 

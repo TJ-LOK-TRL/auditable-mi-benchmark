@@ -1,0 +1,172 @@
+name: repro_E1_375d2d6_small7
+output_dir: @WORK@/out/E1_375d2d6_small7
+seeds:
+- 42
+skip_errors: true
+verbose: 1
+parallel:
+  gpu_ids: []
+  cpu_workers: 1
+eval:
+  method: intra_subject_kfold
+  n_splits: 5
+  validation_ratio: 0.2
+  random_state: 42
+datasets:
+- name: Kaya2018
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  tmin: 0.0
+  tmax: 1.0
+  classes:
+  - left_hand
+  - right_hand
+  - passive
+- name: Zhou2016MI
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  tmin: 0.0
+  tmax: 5.0
+- name: AlexMotorImagery
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  tmin: 0.0
+  tmax: 3.0
+  classes:
+  - right_hand
+  - feet
+  - rest
+- name: BNCI2003004
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  tmin: 0.0
+  tmax: 3.5
+  classes:
+  - right_hand
+  - feet
+- name: Tavakolan2017
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  tmin: 0.0
+  tmax: 3.0
+  classes:
+  - rest
+  - right_hand
+  - right_elbow_flexion
+  resample: 250
+- name: Shin2017A
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  tmin: 0.0
+  tmax: 5.0
+  classes:
+  - left_hand
+  - right_hand
+- name: Rozado2015
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  tmin: 0.0
+  tmax: 5.0
+  classes:
+  - left_hand
+  - rest
+  resample: 250
+models:
+- arch:
+    EEGTCNetModel: {}
+  name: EEGTCNet
+  trainer:
+    checkpoint_dir: @WORK@/checkpoints/E1_375d2d6_small7
+    checkpoint_every_n_epochs: 20
+    early_stopping_patience: 30
+    label_smoothing: 0.1
+    lr: 0.001
+    n_epochs: 150

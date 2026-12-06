@@ -1,0 +1,111 @@
+name: repro_E2_375d2d6_weibo_kumar_triana
+output_dir: @WORK@/out/E2_375d2d6_weibo_kumar_triana
+seeds:
+- 42
+skip_errors: true
+verbose: 1
+parallel:
+  gpu_ids: []
+  cpu_workers: 1
+eval:
+  method: intra_subject_kfold
+  n_splits: 5
+  validation_ratio: 0.2
+  random_state: 42
+datasets:
+- name: Weibo2014
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  tmin: 0.0
+  tmax: 4.0
+  classes:
+  - left_hand
+  - right_hand
+  - hands
+  - feet
+  - left_hand_right_foot
+  - right_hand_left_foot
+  - rest
+- name: Kumar2024MI
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  tmin: 0.0
+  tmax: 5.0
+- name: TrianaGuzman2024
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  tmin: 0.0
+  tmax: 4.0
+  classes:
+  - imagery_sit_to_stand
+  - idle_sitting
+  - imagery_stand_to_sit
+  - idle_standing
+models:
+- arch:
+    EEGTCNetModel: {}
+  name: EEGTCNet
+  trainer:
+    checkpoint_dir: @WORK@/checkpoints/E2_375d2d6_weibo_kumar_triana
+    checkpoint_every_n_epochs: 20
+    early_stopping_patience: 30
+    label_smoothing: 0.1
+    lr: 0.001
+    n_epochs: 150
