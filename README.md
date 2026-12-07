@@ -61,6 +61,8 @@ print((p == y).mean(axis=1))        # accuracy of each seed on subject 1
 | `kfold_extra_metrics.py` | Balanced accuracy and Cohen's kappa |
 | `kfold_panel.py` | Section 4.5 |
 | `kfold_variance_decomposition.py` | Section 4.2, standard deviations per source of variation |
+| `kfold_per_subject_selection.py` | A pipeline chosen per subject against the best single pipeline (not reported in the paper) |
+| `kfold_topk_vote.py` | Majority vote of the k best pipelines against the best single pipeline (not reported in the paper) |
 | `make_tables.py` | All result tables |
 
 The tables that only describe the setup (datasets, hyperparameter grids, deep training
@@ -73,4 +75,4 @@ and are available through [MOABB](https://moabb.neurotechx.com/).
 
 ## Citation
 
-If you use these predictions or this analysis, please cite the paper (reference to be added).
+If you use these predictions, this analysis or the training code, please cite the paper (reference to be added).

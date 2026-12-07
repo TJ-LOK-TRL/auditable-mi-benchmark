@@ -1,0 +1,55 @@
+cff-version: 1.2.0
+message: If you use these predictions, this analysis or the training code, please cite them as below.
+title: Per-trial predictions, analysis and training code for "A Statistically Auditable Benchmark of Motor Imagery EEG Decoders"
+version: "1.0"
+license: MIT
+repository-code: https://github.com/TJ-LOK-TRL/auditable-mi-benchmark
+abstract: >-
+  Per-trial predictions of 29 motor imagery EEG decoding pipelines (16 classical, and 13 deep with
+  ten training seeds each) on 20 MOABB datasets under intra-subject 5-fold cross-validation, the
+  analysis code that recomputes every statistic and result table of the paper "A Statistically
+  Auditable Benchmark of Motor Imagery EEG Decoders", and the engine versions and configurations
+  that trained the pipelines.
+keywords:
+  - EEG
+  - motor imagery
+  - brain-computer interface
+  - benchmark
+  - deep learning
+  - bootstrap
+  - reproducibility
+authors:
+  - family-names: Ferreira
+    given-names: Tyrese J. J.
+    orcid: https://orcid.org/0009-0007-6634-063X
+    affiliation: "Computer Science and Communications Research Centre (CIIC), University of Leiria and Oeste"
+  - family-names: Pereira
+    given-names: João S.
+    affiliation: "Computer Science and Communications Research Centre (CIIC), University of Leiria and Oeste"
+  - family-names: Trindade
+    given-names: Pedro G.
+    affiliation: "Computer Science and Communications Research Centre (CIIC), University of Leiria and Oeste"
+  - family-names: Estrada
+    given-names: Salvador M.
+    affiliation: "Computer Science and Communications Research Centre (CIIC), University of Leiria and Oeste"
+  - family-names: Mora
+    given-names: Carlos
+    affiliation: "Techframe, S.A."
+  - family-names: António
+    given-names: João
+    affiliation: "Techframe, S.A."
+  - family-names: Bernardino
+    given-names: Anabela M.
+    affiliation: "Computer Science and Communications Research Centre (CIIC), University of Leiria and Oeste"
+  - family-names: Bernardino
+    given-names: Eugénia M.
+    affiliation: "Computer Science and Communications Research Centre (CIIC), University of Leiria and Oeste"
+  - family-names: Miragaia
+    given-names: Rolando L. G.
+    affiliation: "Computer Science and Communications Research Centre (CIIC), University of Leiria and Oeste"
+  - family-names: Loureiro
+    given-names: Paulo J. G.
+    affiliation: "Computer Science and Communications Research Centre (CIIC), University of Leiria and Oeste"
+  - family-names: Mendes
+    given-names: Sílvio P.
+    affiliation: "Computer Science and Communications Research Centre (CIIC), University of Leiria and Oeste"
