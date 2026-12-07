@@ -9,7 +9,7 @@ bit. Five of the 41 runs were also interrupted and resumed from a checkpoint.
 This folder holds the engine versions and the configurations that reproduce the 41 entries. Each
 reproduction was compared with the stored predictions, and all 41 are identical for every test trial
 of every subject. All other deep entries and all classical entries come from the main engine
-version of the benchmark.
+version of the benchmark, which `../training/` holds.
 
 ## Contents
 

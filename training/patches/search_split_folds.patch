@@ -1,0 +1,114 @@
+--- a/src/benchmark/yaml_expanders.py
++++ b/src/benchmark/yaml_expanders.py
+@@ -280,7 +280,7 @@
+             # if it looks like sugar {ClassName: {params}}, expand it
+             clf_name = next(iter(clf_raw))
+             if clf_name[0].isupper():
+-                other['classifier'] = self._expand_classifier_from_dict(clf_name, clf_raw[clf_name] or {})
++                other['classifier'] = self._expand_classifier_from_dict(clf_name, clf_raw[clf_name] or {}, other.pop('cv', None))
+ 
+         return {
+             fusion_cls: {
+@@ -355,7 +355,7 @@
+     def _expand_classifier(self, raw: Dict) -> Dict:
+         """
+         Expand classifier sugar from a full model raw dict.
+-        Reads: classifier, classifier_params, selector, selector_grid.
++        Reads: classifier, classifier_params, selector, selector_grid, cv.
+         """
+         clf_raw       = raw.get('classifier', {})
+         clf_name      = next(iter(clf_raw)) if isinstance(clf_raw, dict) else clf_raw
+@@ -372,24 +372,26 @@
+             step_name = f'{next(iter(selector)).lower()}__'
+             param_grid.update({key.replace('select__', step_name, 1): values for key, values in (selector_grid or {}).items()})
+ 
+-        return {
+-            'PipelineClassifier': {
+-                'classifier': {clf_name: {}},
+-                'steps':      steps,
+-                'param_grid': param_grid or None,
+-            }
++        spec = {
++            'classifier': {clf_name: {}},
++            'steps':      steps,
++            'param_grid': param_grid or None,
+         }
++        if raw.get('cv') is not None:
++            spec['cv'] = raw['cv']
++        return {'PipelineClassifier': spec}
+ 
+-    def _expand_classifier_from_dict(self, clf_name: str, clf_params: Dict) -> Dict:
++    def _expand_classifier_from_dict(self, clf_name: str, clf_params: Dict, cv: Any = None) -> Dict:
+         """Expand a bare {ClassName: {params}} classifier dict into a PipelineClassifier spec."""
+         param_grid = build_param_grid(clf_params)
+-        return {
+-            'PipelineClassifier': {
+-                'classifier': {clf_name: {}},
+-                'steps':      [{'StandardScaling': {}}],
+-                'param_grid': param_grid or None,
+-            }
++        spec = {
++            'classifier': {clf_name: {}},
++            'steps':      [{'StandardScaling': {}}],
++            'param_grid': param_grid or None,
+         }
++        if cv is not None:
++            spec['cv'] = cv
++        return {'PipelineClassifier': spec}
+ 
+     def _expand_selector(self, cfg: Any) -> Optional[Dict]:
+         if cfg is None:
+--- a/src/benchmark/yaml_validator.py
++++ b/src/benchmark/yaml_validator.py
+@@ -65,7 +65,7 @@
+ SELECTOR_TYPES: Tuple[str, ...] = ('SelectKBest', 'kbest', 'MRMR', 'mrmr')
+ FUSION_SUB_KEYS: Dict[str, str] = {'FeatureLevelFusion': 'encoders', 'DecisionLevelFusion': 'models'}
+ ENCODER_MODEL_KEYS: FrozenSet[str] = frozenset({
+-    'name', 'type', 'encoder', 'classifier', 'selector', 'selector_grid', 'split_pipeline', 'datasets',
++    'name', 'type', 'encoder', 'classifier', 'selector', 'selector_grid', 'cv', 'split_pipeline', 'datasets',
+ })
+ NN_MODEL_KEYS: FrozenSet[str] = frozenset({'name', 'type', 'arch', 'trainer', 'split_pipeline', 'datasets'})
+ MODEL_META: Tuple[str, ...] = ('name', 'split_pipeline', 'datasets')
+@@ -486,7 +486,7 @@
+             else:
+                 self.issues.error(item_path, 'invalid_type', "A FeatureLevelFusion encoder item must have an 'encoder:' or 'arch:' key.")
+ 
+-        other = {k: v for k, v in raw.items() if k not in (sub_key, 'classifier')}
++        other = {k: v for k, v in raw.items() if k not in (sub_key, 'classifier', 'cv')}
+         klass = self.checker.resolve(fusion_name, path)
+         info  = signature_info(klass) if klass is not None else None
+         if 'classifier' in raw:
+--- a/src/models/search_splits/search_split.py
++++ b/src/models/search_splits/search_split.py
+@@ -3,7 +3,7 @@
+ How a hyperparameter search scores each candidate inside the training data:
+ splitters passed as the cv of a grid search.
+ """
+-from sklearn.model_selection import StratifiedKFold, StratifiedShuffleSplit
++from sklearn.model_selection import KFold, StratifiedKFold, StratifiedShuffleSplit
+ 
+ 
+ class SearchSplit:
+@@ -25,6 +25,22 @@
+         return f'StratifiedFolds(n_splits={self.n_splits}, shuffle={self.shuffle}, seed={self.seed})'
+ 
+ 
++class Folds(SearchSplit, KFold):
++    """
++    Unstratified k-fold over the training data. With shuffle=False the folds are
++    consecutive blocks in data order (seed is then unused), which is what
++    scikit-learn's GridSearchCV uses for an integer cv when the estimator is not
++    recognised as a classifier.
++    """
++
++    def __init__(self, n_splits: int = 5, shuffle: bool = False, seed: int = 42):
++        self.seed = seed
++        super().__init__(n_splits=n_splits, shuffle=shuffle, random_state=seed if shuffle else None)
++
++    def __repr__(self) -> str:
++        return f'Folds(n_splits={self.n_splits}, shuffle={self.shuffle}, seed={self.seed})'
++
++
+ class StratifiedHoldout(SearchSplit, StratifiedShuffleSplit):
+     """
+     One stratified train/dev split of the training data: every candidate is fitted

@@ -1,0 +1,804 @@
+name: neural
+output_dir: '@WORK@/out/neural'
+seeds:
+- 42
+- 43
+- 44
+- 45
+- 46
+- 47
+- 48
+- 49
+- 50
+- 51
+skip_errors: true
+verbose: 1
+parallel:
+  gpu_ids: []
+  cpu_workers: 1
+eval:
+  method: intra_subject_kfold
+  n_splits: 5
+  validation_ratio: 0.2
+  random_state: 42
+datasets:
+- name: BCICompIV2a
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  sessions:
+  - 0train
+  - 1test
+  tmin: -0.5
+  tmax: 3.996
+  channel_types:
+  - eeg
+  - eog
+  split_pipeline:
+  - RegressionRemover:
+      artifact_channel_indices:
+      - 22
+      - 23
+      - 24
+      artifact_type: eog
+- name: Cho2017
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  tmin: 0.0
+  tmax: 3.0
+  resample: 250
+- name: BNCI2014004
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  sessions:
+  - 0train
+  - 1train
+  - 2train
+  - 3test
+  - 4test
+  tmin: 0.5
+  tmax: 3.5
+- name: BNCI2015001
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  tmin: 0.5
+  tmax: 3.5
+  resample: 250
+- name: BNCIHorizon2014002
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  tmin: 0.5
+  tmax: 3.5
+- name: PhysionetMI
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+  - 64
+  - 65
+  - 66
+  - 67
+  - 68
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+  - 74
+  - 75
+  - 76
+  - 77
+  - 78
+  - 79
+  - 80
+  - 81
+  - 82
+  - 83
+  - 84
+  - 85
+  - 86
+  - 87
+  - 88
+  - 89
+  - 90
+  - 91
+  - 92
+  - 93
+  - 94
+  - 95
+  - 96
+  - 97
+  - 98
+  - 99
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  tmin: 0.0
+  tmax: 3.0
+- name: Lee2019MI
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  tmin: 0.0
+  tmax: 3.0
+  resample: 250
+- name: Schirrmeister2017
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  tmin: 0.0
+  tmax: 4.0
+  resample: 250
+- name: TrianaGuzman2024
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  tmin: 0.0
+  tmax: 4.0
+  classes:
+  - imagery_sit_to_stand
+  - idle_sitting
+  - imagery_stand_to_sit
+  - idle_standing
+- name: Zhou2016MI
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  tmin: 0.0
+  tmax: 5.0
+- name: BNCI2003004
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  tmin: 0.0
+  tmax: 3.5
+  classes:
+  - right_hand
+  - feet
+- name: Rozado2015
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  tmin: 0.0
+  tmax: 5.0
+  classes:
+  - left_hand
+  - rest
+  resample: 250
+- name: Weibo2014
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  tmin: 0.0
+  tmax: 4.0
+  classes:
+  - left_hand
+  - right_hand
+  - hands
+  - feet
+  - left_hand_right_foot
+  - right_hand_left_foot
+  - rest
+- name: AlexMotorImagery
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  tmin: 0.0
+  tmax: 3.0
+  classes:
+  - right_hand
+  - feet
+  - rest
+- name: Kaya2018
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  tmin: 0.0
+  tmax: 1.0
+  classes:
+  - left_hand
+  - right_hand
+  - passive
+- name: Shin2017A
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  tmin: 0.0
+  tmax: 5.0
+  classes:
+  - left_hand
+  - right_hand
+- name: Tavakolan2017
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  tmin: 0.0
+  tmax: 3.0
+  classes:
+  - rest
+  - right_hand
+  - right_elbow_flexion
+  resample: 250
+- name: Dreyer2023
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+  - 64
+  - 65
+  - 66
+  - 67
+  - 68
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+  - 74
+  - 75
+  - 76
+  - 77
+  - 78
+  - 79
+  - 80
+  - 81
+  - 82
+  - 83
+  - 84
+  - 85
+  - 86
+  - 87
+  tmin: 0.0
+  tmax: 5.0
+  resample: 250
+- name: Kumar2024MI
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  tmin: 0.0
+  tmax: 5.0
+- name: GrosseWentrup2009
+  subjects:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  tmin: 0.0
+  tmax: 5.0
+  classes:
+  - left_hand
+  - right_hand
+  resample: 250
+models:
+- name: EEGNet
+  arch:
+    EEGNetModel: {}
+  trainer:
+    lr: 0.001
+    n_epochs: 150
+    early_stopping_patience: 30
+    label_smoothing: 0.1
+- name: CNN1D
+  arch:
+    CNN1DModel: {}
+  trainer:
+    lr: 0.001
+    n_epochs: 150
+    early_stopping_patience: 30
+    label_smoothing: 0.1
+- name: ShallowConvNet
+  arch:
+    ShallowConvNet: {}
+  trainer:
+    lr: 0.001
+    n_epochs: 150
+    early_stopping_patience: 60
+    label_smoothing: 0.0
+- name: SincNet
+  arch:
+    SincNetModel: {}
+  trainer:
+    lr: 0.0005
+    n_epochs: 300
+    early_stopping_patience: 30
+- name: CNNTransformer
+  arch:
+    CNNTransformerModel: {}
+  trainer:
+    lr: 0.0005
+    n_epochs: 250
+    early_stopping_patience: 30
+    label_smoothing: 0.1
+- name: CNNLSTM
+  arch:
+    CNNLSTMModel: {}
+  trainer:
+    lr: 0.0005
+    n_epochs: 150
+    early_stopping_patience: 30
+- name: CNNGRU
+  arch:
+    CNNGRUModel: {}
+  trainer:
+    lr: 0.0005
+    n_epochs: 150
+    early_stopping_patience: 30
+- name: CNNAttention
+  arch:
+    CNNAttentionModel: {}
+  trainer:
+    lr: 0.0005
+    n_epochs: 150
+    early_stopping_patience: 30
+    label_smoothing: 0.1
+- name: EEGEncoder
+  arch:
+    EEGEncoderModel:
+      n_windows: 5
+      eegn_F1: 16
+      eegn_D: 2
+      eegn_kern_size: 64
+      tcn_filters: 32
+      tcn_depth: 2
+  trainer:
+    lr: 0.001
+    n_epochs: 200
+    early_stopping_patience: 50
+    label_smoothing: 0.2
+    loss_scale: 2.0
+    l2_scale: 2.0
+    log_every_n_epochs: 10
+- name: EEGTCNet
+  arch:
+    EEGTCNetModel: {}
+  trainer:
+    lr: 0.001
+    n_epochs: 150
+    early_stopping_patience: 30
+    label_smoothing: 0.1
+- name: SCCNet
+  arch:
+    SCCNetModel: {}
+  trainer:
+    lr: 0.001
+    n_epochs: 150
+    early_stopping_patience: 30
+    label_smoothing: 0.1
+- name: IFNet
+  arch:
+    IFNetModel: {}
+  trainer:
+    lr: 0.001
+    n_epochs: 150
+    early_stopping_patience: 30
+    label_smoothing: 0.1
+- name: EEGSimpleConv
+  arch:
+    EEGSimpleConvModel: {}
+  trainer:
+    lr: 0.001
+    n_epochs: 150
+    early_stopping_patience: 30
+    label_smoothing: 0.1

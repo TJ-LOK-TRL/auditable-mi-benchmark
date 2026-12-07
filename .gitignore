@@ -3,3 +3,4 @@ tables/
 __pycache__/
 *.pyc
 legacy_engines/work/
+training/work/
