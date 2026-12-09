@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: If you use these predictions, this analysis or the training code, please cite them as below.
 title: Per-trial predictions, analysis and training code for "A Statistically Auditable Benchmark of Motor Imagery EEG Decoders"
-version: "1.0"
+version: "1.1"
 license: MIT
 repository-code: https://github.com/TJ-LOK-TRL/auditable-mi-benchmark
 abstract: >-

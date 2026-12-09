@@ -77,6 +77,5 @@ and are available through [MOABB](https://moabb.neurotechx.com/).
 
 If you use these predictions, this analysis or the training code, please cite the paper (reference to be added).
 
-Version 1.0, the one used in the paper, is archived on Zenodo as
-[10.5281/zenodo.24912368](https://doi.org/10.5281/zenodo.24912368).
-[10.5281/zenodo.24912367](https://doi.org/10.5281/zenodo.24912367) always resolves to the latest version.
+Every release is archived on Zenodo, and
+[10.5281/zenodo.24912367](https://doi.org/10.5281/zenodo.24912367) resolves to the latest one.

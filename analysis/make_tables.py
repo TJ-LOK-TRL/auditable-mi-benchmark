@@ -52,10 +52,11 @@ def overall_by_dataset():
         bc = g[g.family == 'classical'].loc[lambda x: x.acc.idxmax()]
         c = f[(f.dataset == ds) & (f.deep_set == 'all deep') & (f.contrast == 'best')].iloc[0]
         body.append(f'{ds} & {b.model} & {100 * b.acc:.1f} [{100 * b.ci_lo:.1f}, {100 * b.ci_hi:.1f}] & '
+                    f'[{b.rank_lo:.0f}, {b.rank_hi:.0f}] & '
                     f'{pp(b.acc - noskill[ds])} & {bc.model} & {100 * bc.acc:.1f} & '
                     f'{pp(c.point)} {ci(c.ci_lo, c.ci_hi, c.excludes_zero)} \\\\')
-    table('overall_by_dataset.tex', 'llcclcc',
-          r'Dataset & Best pipeline & Acc. (95\% interval) & Over no-skill (pp) & Best classical & Acc. & Best deep $-$ best classical (pp)', body)
+    table('overall_by_dataset.tex', 'llccclcc',
+          r'Dataset & Best pipeline & Acc. (95\% interval) & Rank & Over no-skill (pp) & Best classical & Acc. & Best deep $-$ best classical (pp)', body)
 
 
 def overall_by_model():
